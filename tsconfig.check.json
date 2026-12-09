@@ -2,6 +2,7 @@
   "extends": "./tsconfig.json",
   "include": ["src", "tests", "scripts", "*.config.ts", "*.config.mts"],
   "compilerOptions": {
+    "isolatedDeclarations": false,
     "noEmit": true,
     "allowJs": true,
     "checkJs": true,

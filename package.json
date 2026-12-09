@@ -60,7 +60,7 @@
   "scripts": {
     "build": "tsdown",
     "watch": "tsdown --watch",
-    "typecheck": "tsc --project tsconfig.check.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit && tsc --project tsconfig.check.json",
     "lint": "oxlint --type-aware --tsconfig tsconfig.check.json --deny-warnings --report-unused-disable-directives src tests scripts *.config.ts *.config.mts",
     "test": "vitest run",
     "test:watch": "vitest",
