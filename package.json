@@ -24,7 +24,7 @@
   "index": "src/index.ts",
   "main": "./dist/idle-timeout.cjs.js",
   "module": "./dist/idle-timeout.esm.mjs",
-  "types": "./dist/idle-timeout.esm.d.mts",
+  "types": "./dist/idle-timeout.cjs.d.ts",
   "unpkg": "./dist/idle-timeout.min.umd.js",
   "sideEffects": [
     "./dist/*.umd.js"
@@ -35,9 +35,14 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/idle-timeout.esm.d.mts",
-      "import": "./dist/idle-timeout.esm.mjs",
-      "require": "./dist/idle-timeout.cjs.js"
+      "import": {
+        "types": "./dist/idle-timeout.esm.d.mts",
+        "default": "./dist/idle-timeout.esm.mjs"
+      },
+      "require": {
+        "types": "./dist/idle-timeout.cjs.d.ts",
+        "default": "./dist/idle-timeout.cjs.js"
+      }
     },
     "./package.json": "./package.json"
   },

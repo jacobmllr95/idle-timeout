@@ -10,7 +10,8 @@ const ENTRY_POINTS = new Set([
   pkg.module,
   pkg.types,
   pkg.unpkg,
-  ...Object.values(pkg.exports['.'])
+  ...Object.values(pkg.exports['.'].import),
+  ...Object.values(pkg.exports['.'].require)
 ]);
 
 // Byte budgets include the license banner and source-map reference.
