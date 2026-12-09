@@ -42,6 +42,7 @@ const createConfig = (
   clean: boolean = false
 ): UserConfig => {
   const alias = getEntryAlias(NAME, format, minify);
+  const validatePackage = format === 'esm' && !minify;
 
   return {
     // Use object entry to control output filename within `output.dir`.
@@ -59,6 +60,9 @@ const createConfig = (
     clean,
     // Use isolated declaration generation without the deprecated TypeScript 7.0 backend.
     dts: minify ? false : { generator: 'oxc' },
+    // Validate the packed package once, after all formats have finished building.
+    publint: validatePackage,
+    attw: validatePackage ? { profile: 'strict', level: 'error' } : false,
     // Required for UMD to expose the global variable.
     globalName: format === 'umd' ? LIBRARY_NAME : undefined,
     banner: { js: BANNER_TEXT }

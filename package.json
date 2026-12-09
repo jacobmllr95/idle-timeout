@@ -1,6 +1,7 @@
 {
   "name": "idle-timeout",
   "version": "2.6.0",
+  "type": "commonjs",
   "description": "The minimal idle state detector.",
   "keywords": [
     "idle",
@@ -16,7 +17,10 @@
     "javascript",
     "typescript"
   ],
-  "repository": "jacobmllr95/idle-timeout",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacobmllr95/idle-timeout.git"
+  },
   "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
@@ -68,6 +72,7 @@
     "prepare": "npm run build"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
@@ -75,6 +80,7 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "7.0.2009",
+    "publint": "^0.3.25",
     "tsdown": "0.23.9",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

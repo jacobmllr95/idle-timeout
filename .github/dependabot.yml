@@ -17,9 +17,11 @@ updates:
           - jsdom
       lint-format-build:
         patterns:
+          - '@arethetypeswrong/*'
           - oxfmt
           - oxlint
           - oxlint-tsgolint
+          - publint
           - tsdown
           - typescript
 

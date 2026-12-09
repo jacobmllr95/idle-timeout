@@ -53,6 +53,9 @@ Import and `package.json` key sorting are disabled.
 and enforces raw and gzip byte budgets for all six JavaScript bundles. Budgets live in `scripts/check-package.mjs`;
 adjust them only for intentional, reviewed size increases. These checks run in CI and before publishing.
 
+Each build also validates the packed package with publint and Are the types wrong? using its strict
+profile, covering ESM and CommonJS consumers under Node.js and bundler module resolution.
+
 For browser tests, install the Playwright browsers once:
 
 ```bash
