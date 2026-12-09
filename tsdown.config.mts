@@ -48,6 +48,8 @@ const createConfig = (
     entry: { [alias]: INPUT_PATH },
     outDir: DIST_PATH,
     platform: PLATFORM,
+    // Keep browser resolution for CommonJS as well.
+    inputOptions: { platform: PLATFORM },
     target: TARGET,
     format,
     minify,
@@ -55,8 +57,8 @@ const createConfig = (
     // Keep API documentation in declarations and sources, without repeating it in JS bundles.
     outputOptions: { comments: { jsdoc: false } },
     clean,
-    // Only generate types for non-minified builds to save time.
-    dts: !minify,
+    // Use isolated declaration generation without the deprecated TypeScript 7.0 backend.
+    dts: minify ? false : { generator: 'oxc' },
     // Required for UMD to expose the global variable.
     globalName: format === 'umd' ? LIBRARY_NAME : undefined,
     banner: { js: BANNER_TEXT }
