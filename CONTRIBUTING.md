@@ -44,6 +44,7 @@ pnpm prettify
 `isolatedDeclarations` through `tsconfig.json`, then check the library, tests, configuration files,
 and maintenance scripts through `tsconfig.check.json`. The build uses Oxc to generate declarations;
 the isolated declaration check ensures library exports have the type annotations it requires.
+Declaration maps link the published types back to the TypeScript sources included in the package.
 
 Oxlint enforces correctness, suspicious-code, and type-aware rules from `.oxlintrc.json` across the same code.
 Oxfmt handles formatting through `.oxfmtrc.json`, so lint and formatting rules do not overlap.

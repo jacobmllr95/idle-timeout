@@ -59,7 +59,7 @@ const createConfig = (
     outputOptions: { comments: { jsdoc: false } },
     clean,
     // Use isolated declaration generation without the deprecated TypeScript 7.0 backend.
-    dts: minify ? false : { generator: 'oxc' },
+    dts: minify ? false : { generator: 'oxc', sourcemap: true },
     // Validate the packed package once, after all formats have finished building.
     publint: validatePackage,
     attw: validatePackage ? { profile: 'strict', level: 'error' } : false,
