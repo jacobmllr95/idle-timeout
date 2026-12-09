@@ -33,7 +33,7 @@ jobs:
           package-manager-cache: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --strict-peer-dependencies
+        run: pnpm install --frozen-lockfile --strict-peer-dependencies --ignore-scripts
 
       - name: Audit dependencies
         run: pnpm audit --audit-level moderate
@@ -51,5 +51,10 @@ jobs:
       - name: Build and verify package
         run: pnpm check:package
 
+      - name: Pack verified artifacts
+        run: |
+          mkdir -p .cache/release
+          pnpm pack --ignore-scripts --out .cache/release/package.tgz
+
       - name: Publish package with provenance
-        run: npm publish --provenance --access public
+        run: npm publish .cache/release/package.tgz --ignore-scripts --provenance --access public

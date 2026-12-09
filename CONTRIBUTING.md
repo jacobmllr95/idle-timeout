@@ -58,6 +58,11 @@ adjust them only for intentional, reviewed size increases. These checks run in C
 Each build also validates the packed package with publint and Are the types wrong? using its strict
 profile, covering ESM and CommonJS consumers under Node.js and bundler module resolution.
 
+CI installs with `--ignore-scripts` and builds explicitly once per job through `pnpm check:package`
+or `pnpm test:e2e`. The release job packs the checked artifacts with `pnpm pack --ignore-scripts`
+and publishes that tarball with npm, avoiding another `prepare` run even on older npm versions.
+The `prepare` hook remains enabled for local and Git installations.
+
 For browser tests, install the Playwright browsers once:
 
 ```bash
