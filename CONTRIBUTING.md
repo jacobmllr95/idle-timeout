@@ -131,6 +131,11 @@ Dependency, workflow, and publishing changes affect the package supply chain. Pl
 - Preserve npm provenance and trusted publishing.
 - Do not introduce long-lived publishing tokens.
 
+Dependabot checks for version updates every Monday and groups all npm dependencies into one pull
+request and all GitHub Actions into another, including major updates. Each ecosystem is limited to
+one open version-update pull request. Security updates use separate groups per ecosystem and are
+triggered independently of the weekly schedule and version-update pull request limit.
+
 ## Code Style
 
 Follow the existing TypeScript style and keep comments focused on behavior that is not obvious from the code. Formatting is handled by Oxfmt.
